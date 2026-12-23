@@ -70,8 +70,8 @@ To make the downloadable release (universal binary, size-optimised, zipped into
 `dist/DiskMap-macOS.zip`):
 
 ```sh
-./make_release.sh 1.0
-gh release create v1.0 dist/DiskMap-macOS.zip --title "DiskMap 1.0"
+./make_release.sh 1.1
+gh release create v1.1 dist/DiskMap-macOS.zip --title "DiskMap 1.1"
 ```
 
 For complete results when scanning the whole disk, grant the app Full Disk Access

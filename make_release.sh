@@ -1,10 +1,10 @@
 #!/bin/bash
 # Builds a downloadable release: a universal (Apple silicon + Intel), size-optimised
 # DiskMap.app, ad-hoc signed and zipped into dist/DiskMap-macOS.zip.
-# Usage: ./make_release.sh [version]   (default 1.0)
+# Usage: ./make_release.sh [version]   (default 1.1)
 set -euo pipefail
 cd "$(dirname "$0")"
-VERSION="${1:-1.0}"
+VERSION="${1:-1.1}"
 BUILD="${DISKMAP_BUILD_DIR:-$HOME/Library/Caches/DiskMap-build}"
 
 swift build -c release --arch arm64 --arch x86_64 --scratch-path "$BUILD" -Xswiftc -Osize
@@ -12,7 +12,8 @@ swift build -c release --arch arm64 --arch x86_64 --scratch-path "$BUILD" -Xswif
 DIST=dist
 APP="$DIST/DiskMap.app"
 rm -rf "$DIST"
-mkdir -p "$APP/Contents/MacOS"
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
+cp AppIcon.icns "$APP/Contents/Resources/"
 cp "$BUILD/apple/Products/Release/DiskMap" "$APP/Contents/MacOS/DiskMap"
 strip -rSTx "$APP/Contents/MacOS/DiskMap"
 cat > "$APP/Contents/Info.plist" <<PLIST
@@ -23,6 +24,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 <key>CFBundleDisplayName</key><string>DiskMap</string>
 <key>CFBundleIdentifier</key><string>com.alexdekker.diskmap</string>
 <key>CFBundleExecutable</key><string>DiskMap</string>
+<key>CFBundleIconFile</key><string>AppIcon</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleShortVersionString</key><string>$VERSION</string>
 <key>CFBundleVersion</key><string>$VERSION</string>

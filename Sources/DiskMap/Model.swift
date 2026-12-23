@@ -144,6 +144,7 @@ final class Model: ObservableObject {
         parent.children.removeAll { $0 === n }
         var a: Node? = parent
         while let c = a { c.size -= removed; c.itemCount -= removedItems; a = c.parent }
+        if viewRoot === n { viewRoot = parent }   // the folder being viewed is the one that went
         selected = nil; hovered = nil
         relayout()
     }
